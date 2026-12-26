@@ -828,6 +828,23 @@ Execute (fenced code block includes language syntax with reopening same buffer):
   AssertEqual SyntaxOf('g:a'), 'vimVar'
 
 Given markdown;
+```c
+for (;;) {
+    break;
+}
+```
+
+Execute (fenced language syntax survives a Markdown syntax reload):
+  let b:func = Markdown_GetFunc('vim-markdown/ftplugin/markdown.vim', 'MarkdownRefreshSyntax')
+  call b:func(1)
+  AssertEqual SyntaxOf('for'), 'cRepeat'
+  setlocal syntax=markdown
+  let markdown_buffer = bufnr()
+  hide enew
+  execute "buffer" markdown_buffer
+  AssertEqual SyntaxOf('for'), 'cRepeat'
+
+Given markdown;
 ```a+b-
 code
 ```

@@ -182,3 +182,9 @@ HtmlHiLink mkdDelimiter        Delimiter
 let b:current_syntax = 'mkd'
 
 delcommand HtmlHiLink
+
+" Vim cleared the syntax groups, but the buffer still has the old cache.
+if ( &l:syntax ==# 'markdown' || (&l:syntax ==# 'ON' && &l:filetype ==# 'markdown') )
+      \ && !exists('b:vim_markdown_refreshing_sources')
+  unlet! b:mkd_known_filetypes b:mkd_included_filetypes
+endif

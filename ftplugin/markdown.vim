@@ -896,7 +896,12 @@ function! s:MarkdownRefreshSyntax(force)
     "
     " vint: next-line -ProhibitEqualTildeOperator
     if s:IsHighlightSourcesEnabledForBuffer() && line('$') > 1 && &syntax != 'OFF'
-        call s:MarkdownHighlightSources(a:force)
+        let b:vim_markdown_refreshing_sources = 1
+        try
+            call s:MarkdownHighlightSources(a:force)
+        finally
+            unlet b:vim_markdown_refreshing_sources
+        endtry
     endif
 endfunction
 
